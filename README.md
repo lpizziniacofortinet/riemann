@@ -2,7 +2,7 @@
 
 **See it live: https://lpizziniacofortinet.github.io/riemann/**
 
-An interactive 3D picture of the most famous unsolved problem in mathematics, the Riemann hypothesis. It runs in your browser: no install, no sign-up.
+An interactive 3D picture of the most famous problem in mathematics, the Riemann hypothesis. It runs in your browser: no install, no sign-up.
 
 ![The zeta landscape at height 400: glowing wells line up along the orange critical line](docs/landscape.jpg)
 
@@ -18,11 +18,15 @@ In 1859 the mathematician Bernhard Riemann found that the primes aren't random a
 
 Riemann noticed that every zero he could compute sat on one straight line. He guessed that *all* of them do, infinitely many. That guess is the **Riemann hypothesis**.
 
-More than 165 years later, nobody has proved it or found a zero off the line. Computers have checked more than ten trillion zeros, and every one is on the line. But "every one we've checked" isn't a proof. The Clay Mathematics Institute offers **one million dollars** to whoever settles it.
+For more than 165 years nobody could prove it, and nobody found a zero off the line. Computers checked more than ten trillion zeros, and every one was on the line. But "every one we've checked" isn't a proof. It became one of the seven Millennium Prize Problems, with **one million dollars** offered by the Clay Mathematics Institute for a solution.
+
+### Has it been solved?
+
+Maybe, and very recently. On 20 November 2026 the mathematician **Levent Alpöge**, working with Claude (Anthropic's AI), released a proof. It's written in Lean, a programming language for proofs, and a computer has checked every step of it. No mathematician has read it all the way through yet, though, and it hasn't been published in a journal. So the experts are still studying it, and the prize hasn't been awarded. See [For nerds](#status-december-2026) for the details and sources.
 
 ### Why should I care?
 
-If it's true, the primes are spread out as evenly as they possibly could be, given that they look random. Hundreds of theorems are written as *"if the Riemann hypothesis is true, then …"*. A proof would turn all of them into facts at once. It's the backbone of how mathematicians understand the primes, and primes are in turn the backbone of the encryption that protects your bank and your messages.
+If it's true, the primes are spread out as evenly as they possibly could be, given that they look random. Hundreds of theorems are written as *"if the Riemann hypothesis is true, then …"*. If the new proof holds up, all of them become facts at once. It's the backbone of how mathematicians understand the primes, and primes are in turn the backbone of the encryption that protects your bank and your messages.
 
 ### What am I looking at?
 
@@ -71,6 +75,16 @@ Then try the slider *"Push the first zero off the line"*. It shows a made-up wor
 ## For nerds
 
 Everything below describes exactly what the page computes. Nothing is precomputed or downloaded: there are no tables of zeros and no libraries. It's one self-contained `index.html` of WebGL2 and plain JavaScript.
+
+### Status (December 2026)
+
+On 20 November 2026 Levent Alpöge released a proof of RH, and of the generalized Riemann hypothesis for Dirichlet $`L`$-functions, developed with an internal version of Claude. According to the [Wikipedia article](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis), the core idea is to carry methods from the proof of the Weil conjectures, which settled the analogous statement over finite fields, across to the integers.
+
+The proof is formal. The original Lean development was about 17.4 million lines. A shortened version, [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean), has a readable edition of about 300,000 lines and a compact one of about 76,000. It builds on Mathlib and uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. Alpöge's accompanying note is [*Remark*](https://alpo.ge/remark.pdf).
+
+In that repository's own words, the proof "has passed machine checks only. No mathematician has read it through, and no paper comes with it." As of December 2026 no human-readable account has appeared in a journal, and the Clay prize has not been awarded.
+
+What this page shows doesn't depend on any of that. The zeros, the counts and the explicit formula below are classical, and the live check is a numerical illustration up to height 1000, not a proof.
 
 ### The mathematics
 
@@ -261,6 +275,7 @@ Opening `index.html` directly from disk works too.
 - B. Riemann, *Ueber die Anzahl der Primzahlen unter einer gegebenen Grösse* (1859): the 8-page paper where it all started.
 - H. M. Edwards, *Riemann's Zeta Function* (1974).
 - E. C. Titchmarsh, *The Theory of the Riemann Zeta-Function*, 2nd ed. (1986).
+- L. Alpöge, [*Remark*](https://alpo.ge/remark.pdf) (2026), and the formal proof [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean).
 - B. Mazur & W. Stein, *Prime Numbers and the Riemann Hypothesis* (2016): the Primes view is the picture at the heart of this book.
 
 ## License
