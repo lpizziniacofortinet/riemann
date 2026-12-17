@@ -4,6 +4,8 @@
 
 An interactive 3D picture of the most famous unsolved problem in mathematics, the Riemann hypothesis. It runs in your browser: no install, no sign-up.
 
+![The zeta landscape at height 400: glowing wells line up along the orange critical line](docs/landscape.jpg)
+
 ---
 
 ## For everyone
@@ -26,15 +28,31 @@ If it's true, the primes are spread out as evenly as they possibly could be, giv
 
 The page has three views. Switch between them with the buttons at the bottom.
 
-**1. Landscape.** Imagine ζ as a terrain. Height shows how big the function is, and colour shows the "direction" of its value, which is a complex number. Wherever ζ is zero, the ground plunges into a glowing well, with a beam of light rising from it. The bright orange line running down the middle is Riemann's line. Fly forward and watch: every well lands exactly on the orange line. The little sparks are pulled downhill into the nearest well.
+#### 1. Landscape
+
+![The first zeros, at heights 14.135, 21.022, 25.011 and 30.425](docs/landscape-first-zeros.jpg)
+
+Imagine ζ as a terrain. Height shows how big the function is, and colour shows the "direction" of its value, which is a complex number. Wherever ζ is zero, the ground plunges into a glowing well, with a beam of light rising from it. The bright orange line running down the middle is Riemann's line. Fly forward and watch: every well lands exactly on the orange line. The little sparks are pulled downhill into the nearest well.
 
 The numbers in the corner are the heart of it. The page counts the zeros in **two independent ways**: once everywhere they could possibly be, and once only on the line. If the hypothesis is true, the two numbers must always match. Watch them match, live, all the way up to height 1000, which covers 649 zeros.
 
-**2. Thread.** Walk up the orange line and draw where ζ points at each step. You get a glowing thread spiralling around a central axis. Each time the thread passes *exactly* through the axis, that's a zero.
+#### 2. Thread
 
-**3. Primes.** This is the magic trick. Each zero produces one wave. Add the waves together, one row at a time as the terrain comes towards you. At first it's noise. Then sharp peaks rise at 2, 3, 5, 7, 11, … and smaller ones at 4, 8, 9, 16, 25, 27, 32, which are powers of primes. The zeros "know" where the primes are.
+![The value of zeta along the line, drawn as a thread that keeps passing through its axis](docs/thread.jpg)
+
+Walk up the orange line and draw where ζ points at each step. You get a glowing thread spiralling around a central axis. Each time the thread passes *exactly* through the axis, that's a zero. The number next to each crossing is where it happens.
+
+#### 3. Primes
+
+![Adding the zeros' waves one by one: peaks rise at 2, 3, 5, 7, 11 and the other primes](docs/primes-emerging.gif)
+
+This is the magic trick. Each zero produces one wave. Add the waves together, one row at a time as the terrain comes towards you. At first it's noise. Then sharp peaks rise at 2, 3, 5, 7, 11, … and smaller ones at 4, 8, 9, 16, 25, 27, 32, which are powers of primes. The zeros "know" where the primes are.
 
 Then try the slider *"Push the first zero off the line"*. It shows a made-up world where the hypothesis is false: that zero's wave grows louder and louder and drowns the pattern. That's why the line matters.
+
+![Left: all zeros on the line, a clean row of prime peaks. Right: one zero pushed off the line, and a growing swell bends the pattern](docs/primes-counterexample.jpg)
+
+*Left: the real world, 50 zeros, all on the line. Right: the same, with the first zero pushed off the line. The higher the numbers, the more the swell takes over.*
 
 ### How to use it
 
@@ -56,67 +74,162 @@ Everything below describes exactly what the page computes. Nothing is precompute
 
 ### The mathematics
 
-**Zeta.** For Re(s) > 1, ζ(s) = Σ_{n≥1} n^(−s) = Π_p (1 − p^(−s))^(−1), the Euler product, which ties ζ to the primes. ζ continues analytically to ℂ \ {1}, with a simple pole of residue 1 at s = 1, and satisfies the functional equation
+**Zeta.** For $`\operatorname{Re}(s) > 1`$:
 
-  ξ(s) = ξ(1 − s), where ξ(s) = ½ s(s − 1) π^(−s/2) Γ(s/2) ζ(s).
+```math
+\zeta(s) \;=\; \sum_{n=1}^{\infty} \frac{1}{n^{s}} \;=\; \prod_{p\ \text{prime}} \frac{1}{1 - p^{-s}}
+```
 
-**Zeros.** The trivial zeros are s = −2, −4, −6, …. All the others, the non-trivial zeros ρ = β + iγ, lie in the critical strip 0 < β < 1. They are symmetric under ρ ↦ ρ̄ and ρ ↦ 1 − ρ.
+The product on the right, Euler's product, is what ties ζ to the primes. ζ continues analytically to the whole complex plane except for a simple pole at $`s = 1`$, and it satisfies the functional equation
 
-**The hypothesis.** Every non-trivial zero has β = ½, i.e. lies on the critical line. Equivalently (von Koch, 1901): π(x) = Li(x) + O(√x log x). More generally, if Θ = sup β, then ψ(x) − x = O(x^Θ log² x), and Θ can't be smaller than ½. So RH is precisely the statement that the error in the prime number theorem is as small as it can possibly be.
+```math
+\xi(s) = \xi(1-s), \qquad \xi(s) = \tfrac12\, s(s-1)\, \pi^{-s/2}\, \Gamma\!\left(\tfrac{s}{2}\right) \zeta(s).
+```
 
-**Hardy's Z function.** With the Riemann–Siegel theta function θ(t) = arg Γ(¼ + it/2) − (t/2) log π, the function Z(t) = e^(iθ(t)) ζ(½ + it) is real for real t. So zeros on the line show up as sign changes of Z.
+**Zeros.** The trivial zeros are $`s = -2, -4, -6, \dots`$. All the others, the non-trivial zeros $`\rho = \beta + i\gamma`$, lie in the critical strip $`0 < \beta < 1`$. They are symmetric under $`\rho \mapsto \bar\rho`$ and $`\rho \mapsto 1-\rho`$.
 
-**Counting zeros.** By the argument principle, the number of zeros with 0 < γ ≤ T *anywhere in the strip* is
+**The hypothesis.** Every non-trivial zero has $`\beta = \tfrac12`$, i.e. lies on the critical line. Equivalently (von Koch, 1901):
 
-  N(T) = θ(T)/π + 1 + S(T), where S(T) = (1/π) arg ζ(½ + iT).
+```math
+\pi(x) = \operatorname{Li}(x) + O\!\left(\sqrt{x}\,\log x\right).
+```
 
-Here the argument is taken by continuous variation along the segments 2 → 2 + iT → ½ + iT. The smooth part is the Riemann–von Mangoldt formula N(T) ≈ (T/2π) log(T/2πe) + 7/8.
+More generally, if $`\Theta = \sup \beta`$ over all zeros, then
+
+```math
+\psi(x) - x = O\!\left(x^{\Theta} \log^2 x\right),
+```
+
+and $`\Theta`$ can't be smaller than ½. So RH is precisely the statement that the error in the prime number theorem is as small as it can possibly be.
+
+**Hardy's Z function.** With the Riemann–Siegel theta function
+
+```math
+\theta(t) = \arg \Gamma\!\left(\tfrac14 + \tfrac{it}{2}\right) - \frac{t}{2}\log \pi,
+\qquad
+Z(t) = e^{i\theta(t)}\, \zeta\!\left(\tfrac12 + it\right),
+```
+
+$`Z(t)`$ is real for real $`t`$. So zeros on the line show up as sign changes of $`Z`$.
+
+**Counting zeros.** By the argument principle, the number of zeros with $`0 < \gamma \le T`$ *anywhere in the strip* is
+
+```math
+N(T) = \frac{\theta(T)}{\pi} + 1 + S(T), \qquad S(T) = \frac{1}{\pi} \arg \zeta\!\left(\tfrac12 + iT\right).
+```
+
+Here the argument is taken by continuous variation along the segments $`2 \to 2 + iT \to \tfrac12 + iT`$. The smooth part is the Riemann–von Mangoldt formula:
+
+```math
+N(T) \approx \frac{T}{2\pi} \log \frac{T}{2\pi e} + \frac78.
+```
 
 ### What the page computes
 
-**ζ in the strip (GPU).** Euler–Maclaurin summation with N terms and 5 Bernoulli corrections:
+**ζ in the strip (GPU).** Euler–Maclaurin summation with 5 Bernoulli corrections:
 
-  ζ(s) ≈ Σ_{n<N} n^(−s) + ½ N^(−s) + N^(1−s)/(s − 1) + Σ_{k=1}^{5} B_{2k}/(2k)! · s(s+1)…(s+2k−2) · N^(−s−2k+1),
+```math
+\zeta(s) \approx \sum_{n=1}^{N-1} n^{-s} + \frac{N^{-s}}{2} + \frac{N^{1-s}}{s-1}
++ \sum_{k=1}^{5} \frac{B_{2k}}{(2k)!}\, s(s+1)\cdots(s+2k-2)\, N^{-s-2k+1},
+\qquad N = \lceil 0.25\,|t| \rceil + 12.
+```
 
-with N = ⌈0.25|t|⌉ + 12. The same pass also returns ζ′(s) analytically, by differentiating every term including the rising-factorial products. Both are written to a 256 × 1024 RGBA16F texture covering σ ∈ [−1.5, 2.5] and a 51.2-unit window of t at Δt = 0.05. That texture is a ring buffer: as you move, only the new rows are computed.
+The same pass also returns $`\zeta'(s)`$ analytically, by differentiating every term including the rising-factorial products. Both are written to a 256 × 1024 half-float texture covering $`\sigma \in [-1.5,\, 2.5]`$ and a 51.2-unit window of $`t`$ with step $`\Delta t = 0.05`$. That texture is a ring buffer: as you move, only the new rows are computed.
 
-**Precision.** At t ≈ 1000 the phase t·log n is in the thousands of radians, too large for float32. So the CPU reduces the phase at each 128-row block's centre t₀ in double precision, (t₀ log n) mod 2π, and the GPU adds only the small offset (t − t₀) log n. This keeps the field accurate at any height.
+**Precision.** At $`t \approx 1000`$ the phase $`t \log n`$ is in the thousands of radians, too large for float32. So the CPU reduces the phase at each 128-row block's centre $`t_0`$ in double precision, and the GPU adds only the small offset:
 
-**The surface.** The height is h = 1.15·f(½ log(|ζ|² + ε²)) with ε = 0.035, where f(L) = L for L ≤ 0 and f(L) = 2.4(1 − e^(−L/2.4)) for L > 0. In other words, it's log|ζ| with the wells clipped at depth log ε and the hills softly capped. Normals come from the *exact* gradient: ∇ log|ζ| = (Re ζ′/ζ, −Im ζ′/ζ), by Cauchy–Riemann. So the lighting needs no finite differences.
+```math
+n^{-s} = n^{-\sigma}\, e^{-i\,[\,(t_0 \log n) \bmod 2\pi\,]}\; e^{-i\,(t - t_0)\log n}.
+```
 
-Hue is arg ζ mapped onto a cyclic palette. The thin lines are level curves of log|ζ| (every 0.45) and of arg ζ (every π/6). The critical strip, its edges at σ = 0 and 1, and the critical line are drawn analytically in the fragment shader, with glow proportional to 1/(|ζ|² + c) at the zeros.
+This keeps the field accurate at any height.
 
-**Sparks.** About 6000 particles, advanced on the GPU with transform feedback, follow the normalised Newton flow ṡ = −ζ(s)/ζ′(s). Along this flow arg ζ stays constant and |ζ| decays exponentially, so every trajectory ends at a zero, or leaves the window.
+**The surface.** The height is
 
-**Zeros (CPU, double precision).** Euler–Maclaurin with N = ⌈0.4|t|⌉ + 16 and 6 Bernoulli terms. θ(t) comes from its Stirling series
+```math
+h = 1.15\; f\!\left(\tfrac12 \log\!\left(|\zeta|^2 + \varepsilon^2\right)\right),
+\qquad
+f(L) = \begin{cases} L & L \le 0 \\ 2.4\,\bigl(1 - e^{-L/2.4}\bigr) & L > 0 \end{cases},
+\qquad \varepsilon = 0.035.
+```
 
-  θ(t) ≈ (t/2) log(t/2πe) − π/8 + 1/(48t) + 7/(5760t³) + 31/(80640t⁵).
+In other words, it's $`\log|\zeta|`$ with the wells clipped at depth $`\log\varepsilon`$ and the hills softly capped. Normals come from the *exact* gradient, by the Cauchy–Riemann equations, so the lighting needs no finite differences:
 
-Z(t) is sampled every 0.02 for 9 < t ≤ 1000, in small slices between frames so the page never stalls. Each sign change is refined by 26 bisection steps, with N = ⌈0.6|t|⌉ + 16. The same samples, ζ(½ + it), feed the Thread view.
+```math
+\nabla \log|\zeta| = \left( \operatorname{Re}\frac{\zeta'}{\zeta},\; -\operatorname{Im}\frac{\zeta'}{\zeta} \right).
+```
 
-Checked against published values, this finds **649 zeros below t = 1000**, which matches the known N(1000) = 649. The errors are about 10⁻¹⁰: for example, γ₁ = 14.13472514167 against 14.13472514173, and γ₁₀₀ = 236.5242296658 against 236.5242296658. The smallest gap between consecutive zeros in this range is 0.31, far above the 0.02 sampling step, so no pair of zeros is missed.
+Hue is $`\arg\zeta`$ mapped onto a cyclic palette. The thin lines are level curves of $`\log|\zeta|`$ (every 0.45) and of $`\arg\zeta`$ (every π/6). The critical strip, its edges at σ = 0 and 1, and the critical line are drawn analytically in the fragment shader, with glow proportional to $`1/(|\zeta|^2 + c)`$ at the zeros.
 
-**The live RH check.** The corner of the Landscape view shows two counts. The first is N(T) from the argument principle: arg ζ is tracked continuously along σ from 2.5 down to ½ at height T in 64 steps, then combined with θ(T). This counts every zero in the strip, *on or off the line*. The second is the number of sign changes of Z below T, which counts only zeros *on* the line. RH up to height T is exactly the statement that these two counts agree. They agree all the way to T = 1000. (For example, at T = 400 both give 202.)
+**Sparks.** About 6000 particles, advanced on the GPU with transform feedback, follow the Newton flow
+
+```math
+\dot s = -\frac{\zeta(s)}{\zeta'(s)}
+\quad\Longrightarrow\quad
+\frac{d}{d\tau}\,\zeta(s(\tau)) = -\zeta(s(\tau)),
+```
+
+with the speed normalised. Along this flow $`\arg\zeta`$ stays constant and $`|\zeta|`$ decays exponentially, so every trajectory ends at a zero, or leaves the window.
+
+**Zeros (CPU, double precision).** Euler–Maclaurin with $`N = \lceil 0.4\,|t| \rceil + 16`$ and 6 Bernoulli terms. θ comes from its Stirling series:
+
+```math
+\theta(t) \approx \frac{t}{2}\log\frac{t}{2\pi e} - \frac{\pi}{8} + \frac{1}{48t} + \frac{7}{5760t^3} + \frac{31}{80640t^5}.
+```
+
+$`Z(t)`$ is sampled every 0.02 for $`9 < t \le 1000`$, in small slices between frames so the page never stalls. Each sign change is refined by 26 bisection steps, with $`N = \lceil 0.6\,|t| \rceil + 16`$. The same samples of $`\zeta(\tfrac12 + it)`$ feed the Thread view.
+
+Checked against published values:
+
+| | found by the page | published | error |
+| --- | --- | --- | --- |
+| zeros below t = 1000 | 649 | 649 | 0 |
+| first zero γ₁ | 14.134725141674 | 14.134725141735 | 6 × 10⁻¹¹ |
+| γ₂ | 21.022039638907 | 21.022039638772 | 1.4 × 10⁻¹⁰ |
+| γ₁₀ | 49.773832477778 | 49.773832477672 | 1.1 × 10⁻¹⁰ |
+| γ₁₀₀ | 236.524229665846 | 236.524229665816 | 3 × 10⁻¹¹ |
+
+The smallest gap between consecutive zeros in this range is 0.31, far above the 0.02 sampling step, so no pair of zeros is missed.
+
+**The live RH check.** The corner of the Landscape view shows two counts:
+
+1. $`N(T)`$ from the argument principle: $`\arg\zeta`$ is tracked continuously along σ from 2.5 down to ½ at height $`T`$ in 64 steps, then combined with $`\theta(T)`$. This counts every zero in the strip, *on or off the line*.
+2. The number of sign changes of $`Z`$ below $`T`$, which counts only zeros *on* the line.
+
+RH up to height $`T`$ is exactly the statement that these two counts agree. They agree all the way to $`T = 1000`$. (For example, at $`T = 400`$ both give 202.)
 
 This is the classic Riemann–Turing style of verification, in miniature. It's not a rigorous proof up to 1000, because it uses floating point and doesn't bound the arg step. But it is the right idea.
 
-**Primes from zeros.** Start from von Mangoldt's explicit formula
+**Primes from zeros.** Start from von Mangoldt's explicit formula:
 
-  ψ₀(x) = x − Σ_ρ x^ρ/ρ − log 2π − ½ log(1 − x^(−2)).
+```math
+\psi_0(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right).
+```
 
-Differentiate it, set x = eᵘ and multiply by e^(u/2). Assuming RH (ρ = ½ ± iγ), this gives
+Differentiate it, set $`x = e^{u}`$ and multiply by $`e^{u/2}`$. Assuming RH, so that $`\rho = \tfrac12 \pm i\gamma`$, this gives
 
-  Σ_n Λ(n)/√n · δ(u − log n) = e^(u/2) − Σ_{γ>0} 2 cos(γu) − (tiny terms from the trivial zeros).
+```math
+\sum_{n} \frac{\Lambda(n)}{\sqrt n}\, \delta(u - \log n) \;=\; e^{u/2} \;-\; \sum_{\gamma > 0} 2\cos(\gamma u) \;-\; (\text{tiny terms from the trivial zeros}).
+```
 
-Row K of the Primes terrain is therefore the truncated, tapered sum
+Row $`K`$ of the Primes terrain is therefore the truncated, tapered sum
 
-  F_K(u) = −Σ_{k≤K} 2 (1 − γ_k²/γ_{K+1}²) cos(γ_k u),
+```math
+F_K(u) = -\sum_{k=1}^{K} 2\left(1 - \frac{\gamma_k^2}{\gamma_{K+1}^2}\right) \cos(\gamma_k u),
+\qquad x = e^{u} \in [1.6,\ 45].
+```
 
-for x = eᵘ ∈ [1.6, 45]. It's computed on the GPU from the zeros found above. The Riesz-type taper (1 − γ²/T²) tames the Gibbs ringing of a hard cut-off. As K grows, F_K converges, in the sense of distributions, to spikes at prime powers pᵐ of height log p / p^(m/2), sitting on a smooth −e^(u/2) background. That's why 2, 3, 5, 7 stand tall and 4, 8, 9, … are shorter.
+It's computed on the GPU from the zeros found above. The Riesz-type taper $`1 - \gamma^2/T^2`$ tames the Gibbs ringing of a hard cut-off. As $`K`$ grows, $`F_K`$ converges, in the sense of distributions, to spikes at prime powers $`p^m`$ of height $`\log p / p^{m/2}`$, sitting on a smooth $`-e^{u/2}`$ background. That's why 2, 3, 5, 7 stand tall and 4, 8, 9, … are shorter.
 
-**The counterexample slider.** It moves the first zero to β ≠ ½, which multiplies its wave by x^(β−½) = e^((β−½)u). For any β > ½ that wave eventually outgrows every other term. This is the mechanism behind ψ(x) − x = O(x^Θ log² x).
+**The counterexample slider.** It moves the first zero to $`\beta \ne \tfrac12`$, which multiplies its wave by
 
-The slider is a hypothetical, and a simplified one. A real off-line zero would come paired with its mirror at 1 − β, whose wave decays instead. The page leaves that partner out.
+```math
+x^{\beta - 1/2} = e^{(\beta - 1/2)\,u}.
+```
+
+For any $`\beta > \tfrac12`$ that wave eventually outgrows every other term. This is the mechanism behind $`\psi(x) - x = O(x^{\Theta}\log^2 x)`$.
+
+The slider is a hypothetical, and a simplified one. A real off-line zero would come paired with its mirror at $`1-\beta`$, whose wave decays instead. The page leaves that partner out.
 
 ### Rendering
 
@@ -129,9 +242,9 @@ The slider is a hypothetical, and a simplified one. A real off-line zero would c
 
 ### Limits
 
-- Zeros are found only up to t = 1000. Beyond that, Euler–Maclaurin gets expensive, and a Riemann–Siegel or Odlyzko–Schönhage implementation would be the way to go.
+- Zeros are found only up to $`t = 1000`$. Beyond that, Euler–Maclaurin gets expensive, and a Riemann–Siegel or Odlyzko–Schönhage implementation would be the way to go.
 - The surface stores ζ in half floats (about 3 significant digits). That is plenty for the picture, but the zero heights shown are the double-precision ones from the CPU.
-- The Primes view uses the first 160 zeros, up to γ ≈ 334.
+- The Primes view uses the first 160 zeros, up to $`\gamma \approx 334`$.
 
 ### Run it locally
 
