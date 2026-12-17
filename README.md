@@ -74,7 +74,7 @@ Everything below describes exactly what the page computes. Nothing is precompute
 
 ### The mathematics
 
-**Zeta.** For $`\operatorname{Re}(s) > 1`$:
+**Zeta.** For $`\mathrm{Re}(s) > 1`$:
 
 ```math
 \zeta(s) \;=\; \sum_{n=1}^{\infty} \frac{1}{n^{s}} \;=\; \prod_{p\ \text{prime}} \frac{1}{1 - p^{-s}}
@@ -91,7 +91,7 @@ The product on the right, Euler's product, is what ties ζ to the primes. ζ con
 **The hypothesis.** Every non-trivial zero has $`\beta = \tfrac12`$, i.e. lies on the critical line. Equivalently (von Koch, 1901):
 
 ```math
-\pi(x) = \operatorname{Li}(x) + O\!\left(\sqrt{x}\,\log x\right).
+\pi(x) = \mathrm{Li}(x) + O\!\left(\sqrt{x}\,\log x\right).
 ```
 
 More generally, if $`\Theta = \sup \beta`$ over all zeros, then
@@ -156,7 +156,7 @@ f(L) = \begin{cases} L & L \le 0 \\ 2.4\,\bigl(1 - e^{-L/2.4}\bigr) & L > 0 \end
 In other words, it's $`\log|\zeta|`$ with the wells clipped at depth $`\log\varepsilon`$ and the hills softly capped. Normals come from the *exact* gradient, by the Cauchy–Riemann equations, so the lighting needs no finite differences:
 
 ```math
-\nabla \log|\zeta| = \left( \operatorname{Re}\frac{\zeta'}{\zeta},\; -\operatorname{Im}\frac{\zeta'}{\zeta} \right).
+\nabla \log|\zeta| = \left( \mathrm{Re}\frac{\zeta'}{\zeta},\; -\mathrm{Im}\frac{\zeta'}{\zeta} \right).
 ```
 
 Hue is $`\arg\zeta`$ mapped onto a cyclic palette. The thin lines are level curves of $`\log|\zeta|`$ (every 0.45) and of $`\arg\zeta`$ (every π/6). The critical strip, its edges at σ = 0 and 1, and the critical line are drawn analytically in the fragment shader, with glow proportional to $`1/(|\zeta|^2 + c)`$ at the zeros.
