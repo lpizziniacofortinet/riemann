@@ -22,7 +22,7 @@ For more than 165 years nobody could prove it, and nobody found a zero off the l
 
 ### Has it been solved?
 
-Maybe, and very recently. On 20 November 2026 the mathematician **Levent Alpöge**, working with Claude (Anthropic's AI), released a proof. It's written in Lean, a programming language for proofs, and a computer has checked every step of it. No mathematician has read it all the way through yet, though, and it hasn't been published in a journal. So the experts are still studying it, and the prize hasn't been awarded. See [For nerds](#status-december-2026) for the details and sources.
+Very probably yes, and very recently. On 20 November 2026 the mathematician **Levent Alpöge**, working with Claude (Anthropic's AI), released a proof. It's written in Lean, a programming language for proofs, and computers have checked every step of it. A day later the people who maintain Lean and its library of mathematics certified that the proof is correct. What's still missing is the human side: a written explanation that mathematicians can read and a journal can publish. The first such accounts are appearing, but none has been published yet, and the prize hasn't been awarded. See [For nerds](#status-december-2026) for the details and sources.
 
 ### Why should I care?
 
@@ -62,6 +62,8 @@ Then try the slider *"Push the first zero off the line"*. It shows a made-up wor
 
 *Left: the real world, 50 zeros, all on the line. Right: the same, with the first zero pushed off the line. The higher the numbers, the more the swell takes over.*
 
+Want to go further? This picture is at the heart of Barry Mazur and William Stein's short, friendly book [*Prime Numbers and the Riemann Hypothesis*](https://wstein.org/rh/) (2016).
+
 ### How to use it
 
 | Action | Mouse / touch | Keyboard |
@@ -83,11 +85,13 @@ Everything below describes exactly what the page computes. Nothing is precompute
 
 ### Status (December 2026)
 
-On 20 November 2026 Levent Alpöge released a proof of RH, and of the generalized Riemann hypothesis for Dirichlet $`L`$-functions, developed with an internal version of Claude. According to the [Wikipedia article](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis), the core idea is to carry methods from the proof of the Weil conjectures, which settled the analogous statement over finite fields, across to the integers.
+On 20 November 2026 Levent Alpöge released a proof of RH, and of the generalized Riemann hypothesis for Dirichlet $`L`$-functions, developed with an internal version of Claude. Alpöge's note describes the argument as a descendant of Stepanov's method, the elementary route to the Riemann hypothesis for curves over finite fields (the Weil conjectures), carried across to the integers. See also the [Wikipedia article](https://en.wikipedia.org/wiki/Alp%C3%B6ge%27s_proof_of_the_Riemann_hypothesis).
 
 The proof is formal. The original Lean development was about 17.4 million lines. A shortened version, [`lsernau/grh-lean`](https://github.com/lsernau/grh-lean), has a readable edition of about 300,000 lines and a compact one of about 76,000. It builds on Mathlib and uses only the standard axioms `propext`, `Classical.choice` and `Quot.sound`. Alpöge's accompanying note is [*Remark*](https://alpo.ge/remark.pdf).
 
-In that repository's own words, the proof "has passed machine checks only. No mathematician has read it through, and no paper comes with it." As of December 2026 no human-readable account has appeared in a journal, and the Clay prize has not been awarded.
+On 21 November 2026 the Lean FRO and the Mathlib Initiative issued a joint statement certifying both the formal statement of RH and the proof: the statement matches Mathlib's vetted `RiemannHypothesis`, the library builds reproducibly, and several independent kernels accept the exported proof. The certification covers RH; the GRH statements sit in a separate file and are not part of its stated scope. A history of those days is in [arXiv:2611.38553](https://arxiv.org/abs/2611.38553).
+
+The human-readable side is now catching up. Expository accounts have appeared on arXiv, for example W. D. Banks, [*The Alpöge–Claude proof of the Riemann hypothesis*](https://arxiv.org/abs/2612.09198), and a step-by-step study of which earlier techniques the proof recombines, [arXiv:2612.00887](https://arxiv.org/abs/2612.00887). As of December 2026 none has been refereed or published in a journal, and the Clay Mathematics Institute still lists the problem as open, with the prize not awarded.
 
 What this page shows doesn't depend on any of that. The zeros, the counts and the explicit formula below are classical, and the live check is a numerical illustration up to height 1000, not a proof.
 
@@ -196,19 +200,21 @@ with the speed normalised. Along this flow $`\arg\zeta`$ stays constant and $`|\
 \theta(t) \approx \frac{t}{2}\log\frac{t}{2\pi e} - \frac{\pi}{8} + \frac{1}{48t} + \frac{7}{5760t^3} + \frac{31}{80640t^5}.
 ```
 
-$`Z(t)`$ is sampled every 0.02 for $`9 < t \le 1000`$, in small slices between frames so the page never stalls. Each sign change is refined by 26 bisection steps, with $`N = \lceil 0.6\,|t| \rceil + 16`$. The same samples of $`\zeta(\tfrac12 + it)`$ feed the Thread view.
+$`Z(t)`$ is sampled every 0.02 for $`9 < t \le 1000`$, in small slices between frames so the page never stalls. Each sign change is refined by 36 bisection steps, with $`N = \lceil 0.6\,|t| \rceil + 16`$. The same samples of $`\zeta(\tfrac12 + it)`$ feed the Thread view.
 
 Checked against published values:
 
 | | found by the page | published | error |
 | --- | --- | --- | --- |
 | zeros below t = 1000 | 649 | 649 | 0 |
-| first zero γ₁ | 14.134725141674 | 14.134725141735 | 6 × 10⁻¹¹ |
-| γ₂ | 21.022039638907 | 21.022039638772 | 1.4 × 10⁻¹⁰ |
-| γ₁₀ | 49.773832477778 | 49.773832477672 | 1.1 × 10⁻¹⁰ |
-| γ₁₀₀ | 236.524229665846 | 236.524229665816 | 3 × 10⁻¹¹ |
+| first zero γ₁ | 14.134725141735 | 14.134725141735 | 2 × 10⁻¹⁴ |
+| γ₂ | 21.022039638772 | 21.022039638772 | 3 × 10⁻¹⁴ |
+| γ₁₀ | 49.773832477670 | 49.773832477672 | 2 × 10⁻¹² |
+| γ₁₀₀ | 236.524229665763 | 236.524229665816 | 5 × 10⁻¹¹ |
 
-The smallest gap between consecutive zeros in this range is 0.31, far above the 0.02 sampling step, so no pair of zeros is missed.
+Low down, the error is set by the bisection; higher up, by the truncation of Euler–Maclaurin in double precision.
+
+Sign changes alone could miss two zeros that fall inside one 0.02 step. What rules that out is the count: the 649 sign changes agree with $`N(1000) = 649`$ from the argument principle (see the live check below), so every zero in the range is accounted for. Consistently, the smallest gap between the zeros found is 0.31, far above the sampling step.
 
 **The live RH check.** The corner of the Landscape view shows two counts:
 
@@ -225,7 +231,7 @@ This is the classic Riemann–Turing style of verification, in miniature. It's n
 \psi_0(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right).
 ```
 
-Differentiate it, set $`x = e^{u}`$ and multiply by $`e^{u/2}`$. Assuming RH, so that $`\rho = \tfrac12 \pm i\gamma`$, this gives
+Differentiate it, set $`x = e^{u}`$ and multiply by $`e^{-u/2}`$. Assuming RH, so that $`\rho = \tfrac12 \pm i\gamma`$, this gives
 
 ```math
 \sum_{n} \frac{\Lambda(n)}{\sqrt n}\, \delta(u - \log n) \;=\; e^{u/2} \;-\; \sum_{\gamma > 0} 2\cos(\gamma u) \;-\; (\text{tiny terms from the trivial zeros}).

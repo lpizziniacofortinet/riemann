@@ -222,7 +222,7 @@ function crunch(ms){
     if(t<9)continue;
     const Z=Zof(t,v);
     if(lastZ&&Z*lastZ<0){let a=t-DC,b=t,fa=lastZ;
-      for(let i=0;i<26;i++){const m=(a+b)/2,fm=Zof(m,zeta(.5,m,.6));if(fm*fa>0){a=m;fa=fm}else b=m}
+      for(let i=0;i<36;i++){const m=(a+b)/2,fm=Zof(m,zeta(.5,m,.6));if(fm*fa>0){a=m;fa=fm}else b=m}
       zeros.push((a+b)/2)}
     lastZ=Z;
   }
