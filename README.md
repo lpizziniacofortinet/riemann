@@ -97,67 +97,137 @@ What this page shows doesn't depend on any of that. The zeros, the counts and th
 
 ### The mathematics
 
-**Zeta.** For $`\mathrm{Re}(s) > 1`$:
+This section builds everything from scratch, so each symbol is defined before it is used. If you know complex analysis you can skim the first part.
+
+#### Notation
+
+- **Complex numbers.** A complex number is written $`s = \sigma + it`$, where $`\sigma`$ and $`t`$ are ordinary real numbers and $`i^2 = -1`$. $`\sigma = \mathrm{Re}(s)`$ is the *real part* and $`t = \mathrm{Im}(s)`$ the *imaginary part*. On the page, $`\sigma`$ runs across the terrain and $`t`$ runs along it: $`t`$ is the "height" shown in the corner.
+- **Size and direction.** Every complex number $`z`$ can be written $`z = |z|\,e^{i\varphi}`$. $`|z|`$ is its size (modulus) and $`\varphi = \arg z`$ its direction (argument), an angle defined up to multiples of $`2\pi`$. The page draws $`\log|\zeta|`$ as height and $`\arg\zeta`$ as colour.
+- **Complex powers.** For a whole number $`n \ge 1`$, $`n^{-s}`$ means $`e^{-s\log n}`$, so
+  ```math
+  n^{-s} = n^{-\sigma}\, e^{-it\log n} = n^{-\sigma}\bigl(\cos(t\log n) - i\,\sin(t\log n)\bigr).
+  ```
+  The real part $`\sigma`$ sets its size, $`n^{-\sigma}`$, and $`t`$ only turns it. $`\log`$ is always the natural logarithm.
+- **Primes and their logarithms.** $`p`$ always stands for a prime. The *von Mangoldt function* is
+  ```math
+  \Lambda(n) = \begin{cases} \log p & \text{if } n = p^m \text{ for some prime } p \text{ and some } m \ge 1, \\ 0 & \text{otherwise.} \end{cases}
+  ```
+  So $`\Lambda(8) = \log 2`$, $`\Lambda(7) = \log 7`$ and $`\Lambda(12) = 0`$.
+- **Counting primes.** $`\pi(x)`$ is the number of primes $`\le x`$ (not the number π; the meaning is always clear from the argument). Its weighted cousin, which is easier to work with, is the *Chebyshev function*
+  ```math
+  \psi(x) = \sum_{n \le x} \Lambda(n).
+  ```
+  The *logarithmic integral* $`\mathrm{Li}(x) = \int_2^x \frac{dt}{\log t}`$ is the smooth curve that $`\pi(x)`$ follows. The prime number theorem (1896) says $`\pi(x) \approx \mathrm{Li}(x)`$ and, equivalently, $`\psi(x) \approx x`$.
+- **Big O.** $`f(x) = O(g(x))`$ means $`|f(x)| \le C\,g(x)`$ for some constant $`C`$ and all large $`x`$: "$`f`$ grows no faster than $`g`$".
+- **Gamma.** $`\Gamma`$ is the gamma function, the smooth extension of the factorial: $`\Gamma(n) = (n-1)!`$ for whole numbers, and it is defined for complex arguments too.
+
+#### Zeta and Euler's product
+
+For $`\sigma > 1`$, zeta is defined by the series
 
 ```math
-\zeta(s) \;=\; \sum_{n=1}^{\infty} \frac{1}{n^{s}} \;=\; \prod_{p\ \text{prime}} \frac{1}{1 - p^{-s}}
+\zeta(s) = \sum_{n=1}^{\infty} \frac{1}{n^{s}} = 1 + \frac{1}{2^s} + \frac{1}{3^s} + \cdots
 ```
 
-The product on the right, Euler's product, is what ties ζ to the primes. ζ continues analytically to the whole complex plane except for a simple pole at $`s = 1`$, and it satisfies the functional equation
+The condition $`\sigma > 1`$ is needed because $`|n^{-s}| = n^{-\sigma}`$, and $`\sum n^{-\sigma}`$ converges only when $`\sigma > 1`$.
+
+**Euler's product** (1737) rewrites the same function as a product over the primes:
 
 ```math
-\xi(s) = \xi(1-s), \qquad \xi(s) = \tfrac12\, s(s-1)\, \pi^{-s/2}\, \Gamma\!\left(\tfrac{s}{2}\right) \zeta(s).
+\zeta(s) = \prod_{p} \frac{1}{1 - p^{-s}} = \frac{1}{1-2^{-s}} \cdot \frac{1}{1-3^{-s}} \cdot \frac{1}{1-5^{-s}} \cdots
 ```
 
-**Zeros.** The trivial zeros are $`s = -2, -4, -6, \dots`$. All the others, the non-trivial zeros $`\rho = \beta + i\gamma`$, lie in the critical strip $`0 < \beta < 1`$. They are symmetric under $`\rho \mapsto \bar\rho`$ and $`\rho \mapsto 1-\rho`$.
+*Why it's true:* expand each factor as a geometric series, $`\frac{1}{1-p^{-s}} = 1 + p^{-s} + p^{-2s} + \cdots`$, and multiply them all out. Each term of the result is $`(p_1^{a_1} p_2^{a_2}\cdots)^{-s}`$, and since every whole number factors into primes in exactly one way, each $`n^{-s}`$ appears exactly once. So the product *is* the series. This identity is the whole reason zeta knows about primes: it is unique factorisation written as a formula.
 
-**The hypothesis.** Every non-trivial zero has $`\beta = \tfrac12`$, i.e. lies on the critical line. Equivalently (von Koch, 1901):
+#### Beyond σ > 1: analytic continuation
+
+The series makes no sense for $`\sigma \le 1`$, but the function it defines extends in exactly one smooth (complex-differentiable) way to every $`s \ne 1`$. This extension is called *analytic continuation*, and that extended function is what "ζ" means everywhere else. At $`s = 1`$ it blows up like $`1/(s-1)`$ (a *simple pole*), which matches the fact that $`1 + \tfrac12 + \tfrac13 + \cdots`$ diverges.
+
+The continued zeta has a mirror symmetry, the **functional equation**. With
 
 ```math
-\pi(x) = \mathrm{Li}(x) + O\!\left(\sqrt{x}\,\log x\right).
+\xi(s) = \tfrac12\, s(s-1)\, \pi^{-s/2}\, \Gamma\!\left(\tfrac{s}{2}\right) \zeta(s)
 ```
 
-More generally, if $`\Theta = \sup \beta`$ over all zeros, then
+(here $`\pi`$ is the number 3.14159…), one has $`\xi(s) = \xi(1-s)`$. In words: up to a known, explicit factor, ζ looks the same at $`s`$ and at its reflection $`1-s`$ through the point ½.
+
+How the page actually evaluates ζ where the series diverges is explained under [What the page computes](#what-the-page-computes).
+
+#### Zeros
+
+A *zero* is a point $`s`$ where $`\zeta(s) = 0`$. There are two kinds.
+
+- **Trivial zeros** at $`s = -2, -4, -6, \dots`$. They come from the poles of $`\Gamma(s/2)`$ in the functional equation and carry no mystery.
+- **Non-trivial zeros**, written $`\rho = \beta + i\gamma`$ (so $`\beta`$ is the real part of a zero and $`\gamma`$ its height). The Euler product shows there are none with $`\beta > 1`$, since a convergent product of non-zero factors isn't zero. There are none on the line $`\beta = 1`$ either: that is the hard step of the prime number theorem, proved by Hadamard and de la Vallée Poussin in 1896. The functional equation mirrors both facts to $`\beta \le 0`$. So all non-trivial zeros lie in the **critical strip** $`0 < \beta < 1`$.
+
+The zeros come in symmetric groups: if $`\rho`$ is a zero, so are its complex conjugate $`\bar\rho = \beta - i\gamma`$ (because ζ is real on the real axis) and $`1-\rho`$ (by the functional equation). That is why the page only shows $`t > 0`$, and why an off-line zero would always have a partner at the same height on the other side of the line.
+
+#### The hypothesis
+
+**Riemann hypothesis (RH):** every non-trivial zero has $`\beta = \tfrac12`$. In other words, all of them lie on the **critical line** $`\sigma = \tfrac12`$, the orange line on the page.
+
+Why it matters for primes: von Koch (1901) proved RH is equivalent to
+
+```math
+\pi(x) = \mathrm{Li}(x) + O\!\left(\sqrt{x}\,\log x\right),
+```
+
+that is, the primes never stray from their smooth average by more than about $`\sqrt x`$. More generally, let $`\Theta`$ be the largest real part of any zero (strictly, the supremum $`\sup \beta`$). Then
 
 ```math
 \psi(x) - x = O\!\left(x^{\Theta} \log^2 x\right),
 ```
 
-and $`\Theta`$ can't be smaller than ½. So RH is precisely the statement that the error in the prime number theorem is as small as it can possibly be.
+and $`\Theta`$ can't be smaller than ½, because the zeros come in pairs $`\rho, 1-\rho`$. So RH says the error in the prime number theorem is as small as it can possibly be. The Primes view shows the mechanism: each zero contributes a wave of size $`x^{\beta}`$ (see *Primes from zeros* below).
 
-**Hardy's Z function.** With the Riemann–Siegel theta function
+#### Telling whether a zero is on the line: Hardy's Z function
+
+On the critical line $`\zeta(\tfrac12 + it)`$ is a complex number, so "where does it vanish" is hard to see directly. The fix is to rotate it to the real axis. Define the **Riemann–Siegel theta function** and **Hardy's Z function**:
 
 ```math
 \theta(t) = \arg \Gamma\!\left(\tfrac14 + \tfrac{it}{2}\right) - \frac{t}{2}\log \pi,
 \qquad
-Z(t) = e^{i\theta(t)}\, \zeta\!\left(\tfrac12 + it\right),
+Z(t) = e^{i\theta(t)}\, \zeta\!\left(\tfrac12 + it\right).
 ```
 
-$`Z(t)`$ is real for real $`t`$. So zeros on the line show up as sign changes of $`Z`$.
+Multiplying by $`e^{i\theta(t)}`$ only turns ζ, without changing its size, and the functional equation guarantees that the result is a **real** number for every real $`t`$. So $`|Z(t)| = |\zeta(\tfrac12+it)|`$, and wherever $`Z`$ changes sign, from positive to negative or back, it has passed through 0: there is a zero exactly on the line. Finding zeros on the line becomes finding sign changes of an ordinary real function.
 
-**Counting zeros.** By the argument principle, the number of zeros with $`0 < \gamma \le T`$ *anywhere in the strip* is
+#### Counting all zeros: the argument principle
+
+Sign changes of $`Z`$ only see zeros *on* the line. To check RH you also need to count zeros *anywhere* in the strip, and then compare. The tool is the **argument principle** from complex analysis: walk around a closed loop and count how many full turns $`f`$ makes; that number is the number of zeros of $`f`$ inside the loop (minus the poles).
+
+Applied to the rectangle $`0 < \sigma < 1`$, $`0 < t \le T`$, and simplified with the functional equation, it gives the number of non-trivial zeros with $`0 < \gamma \le T`$:
 
 ```math
 N(T) = \frac{\theta(T)}{\pi} + 1 + S(T), \qquad S(T) = \frac{1}{\pi} \arg \zeta\!\left(\tfrac12 + iT\right).
 ```
 
-Here the argument is taken by continuous variation along the segments $`2 \to 2 + iT \to \tfrac12 + iT`$. The smooth part is the Riemann–von Mangoldt formula:
+Here $`\arg\zeta`$ isn't taken modulo $`2\pi`$. It is followed continuously, counting full turns, along the path $`2 \to 2 + iT \to \tfrac12 + iT`$, starting from $`\arg\zeta(2) = 0`$. $`S(T)`$ is small and wiggly. Dropping it, and using the first terms of θ below, gives the smooth **Riemann–von Mangoldt formula**:
 
 ```math
 N(T) \approx \frac{T}{2\pi} \log \frac{T}{2\pi e} + \frac78.
 ```
 
+So the zeros get denser as you go up: about $`\tfrac{1}{2\pi}\log\tfrac{T}{2\pi}`$ of them per unit of height.
+
 ### What the page computes
 
-**ζ in the strip (GPU).** Euler–Maclaurin summation with 5 Bernoulli corrections:
+**How ζ is evaluated: Euler–Maclaurin summation.** This is a different Euler idea from the product above, and it's what makes ζ computable inside the strip, where the series $`\sum n^{-s}`$ diverges.
+
+The idea: add the first $`N-1`$ terms of the series by hand, and replace the whole infinite tail $`\sum_{n \ge N} n^{-s}`$ by the integral $`\int_N^\infty x^{-s}\,dx = \frac{N^{1-s}}{s-1}`$, plus a few corrections for the difference between a sum and an integral. The *Euler–Maclaurin formula* says exactly what those corrections are: half of the first tail term, $`N^{-s}/2`$, then terms built from derivatives of $`x^{-s}`$ at $`N`$, weighted by the **Bernoulli numbers** $`B_2 = \tfrac16,\ B_4 = -\tfrac1{30},\ B_6 = \tfrac1{42},\ B_8 = -\tfrac1{30},\ B_{10} = \tfrac5{66},\ \dots`$ Every term here makes sense for any $`s \ne 1`$, so the formula computes the analytic continuation of ζ directly. Nothing divergent is being summed.
+
+With $`K`$ correction terms:
 
 ```math
-\zeta(s) \approx \sum_{n=1}^{N-1} n^{-s} + \frac{N^{-s}}{2} + \frac{N^{1-s}}{s-1}
-+ \sum_{k=1}^{5} \frac{B_{2k}}{(2k)!}\, s(s+1)\cdots(s+2k-2)\, N^{-s-2k+1},
-\qquad N = \lceil 0.25\,|t| \rceil + 12.
+\zeta(s) \approx \underbrace{\sum_{n=1}^{N-1} n^{-s}}_{\text{done by hand}} + \underbrace{\frac{N^{-s}}{2} + \frac{N^{1-s}}{s-1}}_{\text{tail as an integral}}
++ \underbrace{\sum_{k=1}^{K} \frac{B_{2k}}{(2k)!}\, s(s+1)\cdots(s+2k-2)\, N^{-s-2k+1}}_{\text{Bernoulli corrections}}.
 ```
 
-The same pass also returns $`\zeta'(s)`$ analytically, by differentiating every term including the rising-factorial products. Both are written to a 256 × 1024 half-float texture covering $`\sigma \in [-1.5,\, 2.5]`$ and a 51.2-unit window of $`t`$ with step $`\Delta t = 0.05`$. That texture is a ring buffer: as you move, only the new rows are computed.
+The product $`s(s+1)\cdots(s+2k-2)`$ (a *rising factorial*, with $`2k-1`$ factors) comes from differentiating $`x^{-s}`$ repeatedly. The error is about the size of the first omitted correction. It is tiny as long as $`N`$ is somewhat larger than $`|s|/2\pi`$, so $`N`$ has to grow with the height $`t`$. $`\lceil y \rceil`$ below means $`y`$ rounded up to a whole number.
+
+**ζ in the strip (GPU).** The formula above with $`K = 5`$ Bernoulli corrections and $`N = \lceil 0.25\,|t| \rceil + 12`$, so the first $`N-1`$ terms are added by hand.
+
+The same pass also returns the derivative $`\zeta'(s)`$ exactly, by differentiating every term including the rising-factorial products. Both are written to a 256 × 1024 half-float texture covering $`\sigma \in [-1.5,\, 2.5]`$ and a 51.2-unit window of $`t`$ with step $`\Delta t = 0.05`$. That texture is a ring buffer: as you move, only the new rows are computed.
 
 **Precision.** At $`t \approx 1000`$ the phase $`t \log n`$ is in the thousands of radians, too large for float32. So the CPU reduces the phase at each 128-row block's centre $`t_0`$ in double precision, and the GPU adds only the small offset:
 
@@ -194,7 +264,7 @@ Hue is $`\arg\zeta`$ mapped onto a cyclic palette. The thin lines are level curv
 
 with the speed normalised. Along this flow $`\arg\zeta`$ stays constant and $`|\zeta|`$ decays exponentially, so every trajectory ends at a zero, or leaves the window.
 
-**Zeros (CPU, double precision).** Euler–Maclaurin with $`N = \lceil 0.4\,|t| \rceil + 16`$ and 6 Bernoulli terms. θ comes from its Stirling series:
+**Zeros (CPU, double precision).** Euler–Maclaurin with $`K = 6`$ and $`N = \lceil 0.4\,|t| \rceil + 16`$. θ comes from its Stirling series, an expansion for large $`t`$ that avoids evaluating Γ:
 
 ```math
 \theta(t) \approx \frac{t}{2}\log\frac{t}{2\pi e} - \frac{\pi}{8} + \frac{1}{48t} + \frac{7}{5760t^3} + \frac{31}{80640t^5}.
@@ -225,13 +295,13 @@ RH up to height $`T`$ is exactly the statement that these two counts agree. They
 
 This is the classic Riemann–Turing style of verification, in miniature. It's not a rigorous proof up to 1000, because it uses floating point and doesn't bound the arg step. But it is the right idea.
 
-**Primes from zeros.** Start from von Mangoldt's explicit formula:
+**Primes from zeros.** Start from von Mangoldt's *explicit formula* (1895), an exact identity linking the prime-counting function ψ to the zeros. Here $`\psi_0`$ is ψ with its value at each jump taken halfway, and the sum runs over all non-trivial zeros ρ, paired with their conjugates:
 
 ```math
 \psi_0(x) = x - \sum_{\rho} \frac{x^{\rho}}{\rho} - \log 2\pi - \tfrac12 \log\!\left(1 - x^{-2}\right).
 ```
 
-Differentiate it, set $`x = e^{u}`$ and multiply by $`e^{-u/2}`$. Assuming RH, so that $`\rho = \tfrac12 \pm i\gamma`$, this gives
+ψ is a staircase that jumps by $`\Lambda(n)`$ at each $`n`$, so its derivative is a row of spikes: *Dirac deltas* $`\delta`$, infinitely thin peaks of total area 1. Differentiate the formula, set $`x = e^{u}`$ (so a jump at $`n`$ sits at $`u = \log n`$) and multiply by $`e^{-u/2}`$. Assuming RH, so that $`\rho = \tfrac12 \pm i\gamma`$, this gives
 
 ```math
 \sum_{n} \frac{\Lambda(n)}{\sqrt n}\, \delta(u - \log n) \;=\; e^{u/2} \;-\; \sum_{\gamma > 0} 2\cos(\gamma u) \;-\; (\text{tiny terms from the trivial zeros}).
