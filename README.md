@@ -101,25 +101,37 @@ This section builds everything from scratch, so each symbol is defined before it
 
 #### Notation
 
-- **Complex numbers.** A complex number is written $`s = \sigma + it`$, where $`\sigma`$ and $`t`$ are ordinary real numbers and $`i^2 = -1`$. $`\sigma = \mathrm{Re}(s)`$ is the *real part* and $`t = \mathrm{Im}(s)`$ the *imaginary part*. On the page, $`\sigma`$ runs across the terrain and $`t`$ runs along it: $`t`$ is the "height" shown in the corner.
-- **Size and direction.** Every complex number $`z`$ can be written $`z = |z|\,e^{i\varphi}`$. $`|z|`$ is its size (modulus) and $`\varphi = \arg z`$ its direction (argument), an angle defined up to multiples of $`2\pi`$. The page draws $`\log|\zeta|`$ as height and $`\arg\zeta`$ as colour.
-- **Complex powers.** For a whole number $`n \ge 1`$, $`n^{-s}`$ means $`e^{-s\log n}`$, so
-  ```math
-  n^{-s} = n^{-\sigma}\, e^{-it\log n} = n^{-\sigma}\bigl(\cos(t\log n) - i\,\sin(t\log n)\bigr).
-  ```
-  The real part $`\sigma`$ sets its size, $`n^{-\sigma}`$, and $`t`$ only turns it. $`\log`$ is always the natural logarithm.
-- **Primes and their logarithms.** $`p`$ always stands for a prime. The *von Mangoldt function* is
-  ```math
-  \Lambda(n) = \begin{cases} \log p & \text{if } n = p^m \text{ for some prime } p \text{ and some } m \ge 1, \\ 0 & \text{otherwise.} \end{cases}
-  ```
-  So $`\Lambda(8) = \log 2`$, $`\Lambda(7) = \log 7`$ and $`\Lambda(12) = 0`$.
-- **Counting primes.** $`\pi(x)`$ is the number of primes $`\le x`$ (not the number π; the meaning is always clear from the argument). Its weighted cousin, which is easier to work with, is the *Chebyshev function*
-  ```math
-  \psi(x) = \sum_{n \le x} \Lambda(n).
-  ```
-  The *logarithmic integral* $`\mathrm{Li}(x) = \int_2^x \frac{dt}{\log t}`$ is the smooth curve that $`\pi(x)`$ follows. The prime number theorem (1896) says $`\pi(x) \approx \mathrm{Li}(x)`$ and, equivalently, $`\psi(x) \approx x`$.
-- **Big O.** $`f(x) = O(g(x))`$ means $`|f(x)| \le C\,g(x)`$ for some constant $`C`$ and all large $`x`$: "$`f`$ grows no faster than $`g`$".
-- **Gamma.** $`\Gamma`$ is the gamma function, the smooth extension of the factorial: $`\Gamma(n) = (n-1)!`$ for whole numbers, and it is defined for complex arguments too.
+**Complex numbers.** A complex number is written $`s = \sigma + it`$, where $`\sigma`$ and $`t`$ are ordinary real numbers and $`i^2 = -1`$. $`\sigma = \mathrm{Re}(s)`$ is the *real part* and $`t = \mathrm{Im}(s)`$ the *imaginary part*. On the page, $`\sigma`$ runs across the terrain and $`t`$ runs along it: $`t`$ is the "height" shown in the corner.
+
+**Size and direction.** Every complex number $`z`$ can be written $`z = |z|\,e^{i\varphi}`$. $`|z|`$ is its size (modulus) and $`\varphi = \arg z`$ its direction (argument), an angle defined up to multiples of $`2\pi`$. The page draws $`\log|\zeta|`$ as height and $`\arg\zeta`$ as colour.
+
+**Complex powers.** For a whole number $`n \ge 1`$, $`n^{-s}`$ means $`e^{-s\log n}`$, so
+
+```math
+n^{-s} = n^{-\sigma}\, e^{-it\log n} = n^{-\sigma}\bigl(\cos(t\log n) - i\,\sin(t\log n)\bigr).
+```
+
+The real part $`\sigma`$ sets its size, $`n^{-\sigma}`$, and $`t`$ only turns it. $`\log`$ is always the natural logarithm.
+
+**Primes and their logarithms.** $`p`$ always stands for a prime. The *von Mangoldt function* is
+
+```math
+\Lambda(n) = \begin{cases} \log p & \text{if } n = p^m \text{ for some prime } p \text{ and some } m \ge 1, \\ 0 & \text{otherwise.} \end{cases}
+```
+
+So $`\Lambda(8) = \log 2`$, $`\Lambda(7) = \log 7`$ and $`\Lambda(12) = 0`$.
+
+**Counting primes.** $`\pi(x)`$ is the number of primes $`\le x`$ (not the number π; the meaning is always clear from the argument). Its weighted cousin, which is easier to work with, is the *Chebyshev function*
+
+```math
+\psi(x) = \sum_{n \le x} \Lambda(n).
+```
+
+The *logarithmic integral* $`\mathrm{Li}(x) = \int_2^x \frac{dt}{\log t}`$ is the smooth curve that $`\pi(x)`$ follows. The prime number theorem (1896) says $`\pi(x) \approx \mathrm{Li}(x)`$ and, equivalently, $`\psi(x) \approx x`$.
+
+**Big O.** $`f(x) = O(g(x))`$ means $`|f(x)| \le C\,g(x)`$ for some constant $`C`$ and all large $`x`$: "$`f`$ grows no faster than $`g`$".
+
+**Gamma.** $`\Gamma`$ is the gamma function, the smooth extension of the factorial: $`\Gamma(n) = (n-1)!`$ for whole numbers, and it is defined for complex arguments too.
 
 #### Zeta and Euler's product
 
