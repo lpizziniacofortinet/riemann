@@ -52,6 +52,10 @@ Walk up the orange line and draw where ζ points at each step. You get a glowing
 
 This is the magic trick. Each zero produces one wave. Add the waves together, one row at a time as the terrain comes towards you. At first it's noise. Then sharp peaks rise at 2, 3, 5, 7, 11, … and smaller ones at 4, 8, 9, 16, 25, 27, 32, which are powers of primes. The zeros "know" where the primes are.
 
+You can ask it about a number, too. Type any number from 2 to 44 into **Check a number**. The camera glides over, an orange marker stands on that spot, and the page tells you what the waves do there: a tall peak means a prime, a shorter peak means a power of a prime (like 8 = 2³), and no peak means anything else (like 12 = 2² × 3). If you haven't added enough zeros yet, it tells you how many it takes for that number to come into focus.
+
+This isn't a fast way to test for primes: dividing by every number up to √p is far quicker. The point is to watch the zeros *know* the answer.
+
 Then try the slider *"Push the first zero off the line"*. It shows a made-up world where the hypothesis is false: that zero's wave grows louder and louder and drowns the pattern. That's why the line matters.
 
 ![Left: all zeros on the line, a clean row of prime peaks. Right: one zero pushed off the line, and a growing swell bends the pattern](docs/primes-counterexample.jpg)
@@ -68,6 +72,7 @@ Then try the slider *"Push the first zero off the line"*. It shows a made-up wor
 | Play / pause | Play button | Space |
 | Jump to the next or previous zero | buttons | ← → |
 | Switch view | buttons | 1, 2, 3 |
+| Check whether a number is prime (Primes view) | type it in *Check a number* | |
 | Move along the line | drag the barcode slider (each tick is a zero) | |
 
 ---
@@ -234,6 +239,8 @@ F_K(u) = -\sum_{k=1}^{K} 2\left(1 - \frac{\gamma_k^2}{\gamma_{K+1}^2}\right) \co
 ```
 
 It's computed on the GPU from the zeros found above. The Riesz-type taper $`1 - \gamma^2/T^2`$ tames the Gibbs ringing of a hard cut-off. As $`K`$ grows, $`F_K`$ converges, in the sense of distributions, to spikes at prime powers $`p^m`$ of height $`\log p / p^{m/2}`$, sitting on a smooth $`-e^{u/2}`$ background. That's why 2, 3, 5, 7 stand tall and 4, 8, 9, … are shorter.
+
+**Check a number.** For $`2 \le n \le 44`$ the page factors $`n`$ by trial division, which is the ground truth, and reports what the terrain should show there: a peak of height $`\Lambda(n)/\sqrt n`$, that is $`\log p/\sqrt n`$ when $`n = p^m`$, or no peak when $`\Lambda(n) = 0`$. A peak's width in $`u`$ is about $`\pi/\gamma_K`$, while $`n`$ and $`n \pm 1`$ are about $`1/n`$ apart. So $`n`$ comes into focus only once $`\gamma_K \gtrsim \pi n`$, and the page reports the first $`K`$ for which that holds. Since $`N(T) \sim \tfrac{T}{2\pi}\log T`$, that means on the order of $`\tfrac{n}{2}\log n`$ zeros for a number $`n`$. This is far more work than trial division, which needs about $`\sqrt n`$ steps: the explicit formula is a window into the primes, not a primality test.
 
 **The counterexample slider.** It moves the first zero to $`\beta \ne \tfrac12`$, which multiplies its wave by
 
